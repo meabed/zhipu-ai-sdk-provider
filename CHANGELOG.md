@@ -2,7 +2,8 @@
 
 ## 0.3.10
 
-- Added model IDs: `glm-5v-turbo`, `glm-5-turbo`, `glm-4-flashx-250414`, `glm-ocr`, `autoglm-phone-multilingual`, `glm-z1-flashx`, `glm-image`, `glm-4-voice` and `glm-realtime`.
+- Added model IDs: `glm-5.4`, `glm-5.3`, `glm-5.3-flash`, `glm-5.3-flashx`, `glm-5.3-flashx-legal`, `glm-5.2`, `glm-5.1`, `autoglm-phone`, `glm-5v-turbo`, `glm-5-turbo`, `glm-4-flashx-250414`, `glm-ocr`, `autoglm-phone-multilingual`, `glm-z1-flashx`, `glm-image`, `glm-4-voice` and `glm-realtime`.
+- `zhipuOptions()` knows `reasoning_effort` (GLM-5.2 and later).
 - Updated the AI SDK packages, with the fix for GHSA-866g-f22w-33x8.
 
 ## 0.4.0

@@ -92,19 +92,12 @@ const webSearchToolFactory = createProviderToolFactoryWithOutputSchema<
   },
   {
     searchEngine?:
-      | "search_std"
-      | "search_pro"
-      | "search_pro_sogou"
-      | "search_pro_quark";
+      "search_std" | "search_pro" | "search_pro_sogou" | "search_pro_quark";
     searchIntent?: boolean;
     count?: number;
     searchDomainFilter?: string;
     searchRecencyFilter?:
-      | "oneDay"
-      | "oneWeek"
-      | "oneMonth"
-      | "oneYear"
-      | "noLimit";
+      "oneDay" | "oneWeek" | "oneMonth" | "oneYear" | "noLimit";
     contentSize?: "medium" | "high";
   }
 >({

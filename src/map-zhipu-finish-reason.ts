@@ -1,12 +1,7 @@
 import { LanguageModelV3FinishReason } from "@ai-sdk/provider";
 
 type UnifiedFinishReason =
-  | "stop"
-  | "length"
-  | "content-filter"
-  | "tool-calls"
-  | "error"
-  | "other";
+  "stop" | "length" | "content-filter" | "tool-calls" | "error" | "other";
 
 function mapToUnified(
   finishReason: string | null | undefined,

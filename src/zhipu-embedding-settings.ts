@@ -1,8 +1,6 @@
 // https://bigmodel.cn/dev/api/vector/embedding
 export type ZhipuEmbeddingModelId =
-  | "embedding-2"
-  | "embedding-3"
-  | (string & {});
+  "embedding-2" | "embedding-3" | (string & {});
 
 export interface ZhipuEmbeddingSettings {
   /**

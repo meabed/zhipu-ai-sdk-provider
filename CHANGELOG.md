@@ -1,5 +1,10 @@
 # zhipu-ai-sdk-provider
 
+## 0.3.10
+
+- Added model IDs: `glm-5v-turbo`, `glm-5-turbo`, `glm-4-flashx-250414`, `glm-ocr`, `autoglm-phone-multilingual`, `glm-z1-flashx`, `glm-image`, `glm-4-voice` and `glm-realtime`.
+- Updated the AI SDK packages, with the fix for GHSA-866g-f22w-33x8.
+
 ## 0.4.0
 
 ### New Features

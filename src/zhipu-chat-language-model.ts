@@ -1,31 +1,31 @@
 import {
   InvalidResponseDataError,
-  LanguageModelV4,
-  LanguageModelV4Content,
-  LanguageModelV4FinishReason,
-  LanguageModelV4StreamPart,
-  SharedV4Warning,
+  type LanguageModelV4,
+  type LanguageModelV4Content,
+  type LanguageModelV4FinishReason,
+  type LanguageModelV4StreamPart,
+  type SharedV4Warning,
 } from "@ai-sdk/provider";
 import {
-  isParsableJson,
-  FetchFunction,
-  ParseResult,
   combineHeaders,
   createEventSourceResponseHandler,
   createJsonResponseHandler,
+  type FetchFunction,
+  isParsableJson,
+  type ParseResult,
   postJsonToApi,
 } from "@ai-sdk/provider-utils";
 import { z } from "zod";
-import { convertToZhipuChatMessages } from "./convert-to-zhipu-chat-messages";
-import { mapZhipuFinishReason } from "./map-zhipu-finish-reason";
 import { computeTokenUsage, emptyUsage } from "./compute-token-usage";
-import {
+import { convertToZhipuChatMessages } from "./convert-to-zhipu-chat-messages";
+import { getResponseMetadata } from "./get-response-metadata";
+import { mapZhipuFinishReason } from "./map-zhipu-finish-reason";
+import type {
   ZhipuChatModelId,
   ZhipuChatSettings,
   ZhipuProviderOptions,
 } from "./zhipu-chat-settings";
 import { zhipuFailedResponseHandler } from "./zhipu-error";
-import { getResponseMetadata } from "./get-response-metadata";
 
 type ZhipuChatConfig = {
   provider: string;
@@ -409,7 +409,7 @@ export class ZhipuChatLanguageModel implements LanguageModelV4 {
             }
 
             // handle failed chunk parsing / validation:
-            if (chunk.success == false) {
+            if (chunk.success === false) {
               finishReason = { unified: "error", raw: undefined };
               controller.enqueue({ type: "error", error: chunk.error });
               return;

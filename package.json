@@ -39,12 +39,12 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "rm -rf dist && tsup && tsc -p tsconfig.build.json",
     "build:watch": "tsup --watch",
     "clean": "rm -rf dist",
-    "lint": "eslint \"./**/*.ts*\"",
-    "prettier-check": "prettier --check \"./**/*.ts*\"",
-    "test": "pnpm test:node && pnpm test:edge",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "test": "bun run test:node && bun run test:edge",
     "test:edge": "vitest --config vitest.edge.config.js --run",
     "test:node": "vitest --config vitest.node.config.js --run",
     "type-check": "tsc --noEmit"
@@ -54,21 +54,18 @@
     "@ai-sdk/provider-utils": "^5.0.99"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@edge-runtime/vm": "^5.0.0",
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "ai": "^7.1.23",
-    "eslint": "^10.17.0",
     "msw": "^3.0.13",
-    "prettier": "^3.10.3",
     "tsup": "^9.0.0",
-    "typescript": "6.0.3",
-    "typescript-eslint": "^8.79.0",
+    "typescript": "7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "zod": "4.6.7"
   },
-  "packageManager": "pnpm@10.34.11",
+  "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">=22"
   },

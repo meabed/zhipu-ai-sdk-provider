@@ -1,9 +1,9 @@
-import { SpeechModelV4, SharedV4Warning } from "@ai-sdk/provider";
+import type { SharedV4Warning, SpeechModelV4 } from "@ai-sdk/provider";
 import {
-  FetchFunction,
   combineHeaders,
   createBinaryResponseHandler,
   createStatusCodeErrorResponseHandler,
+  type FetchFunction,
   postJsonToApi,
 } from "@ai-sdk/provider-utils";
 

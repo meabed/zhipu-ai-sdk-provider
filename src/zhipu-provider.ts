@@ -1,4 +1,4 @@
-import {
+import type {
   EmbeddingModelV4,
   ImageModelV4,
   LanguageModelV4,
@@ -6,23 +6,26 @@ import {
   SpeechModelV4,
 } from "@ai-sdk/provider";
 import {
-  FetchFunction,
+  type FetchFunction,
   loadApiKey,
   withoutTrailingSlash,
 } from "@ai-sdk/provider-utils";
 import { ZhipuChatLanguageModel } from "./zhipu-chat-language-model";
-import { ZhipuChatModelId, ZhipuChatSettings } from "./zhipu-chat-settings";
+import type {
+  ZhipuChatModelId,
+  ZhipuChatSettings,
+} from "./zhipu-chat-settings";
 import { ZhipuEmbeddingModel } from "./zhipu-embedding-model";
-import { ZhipuImageModelId } from "./zhipu-image-options";
-import { ZhipuImageModel } from "./zhipu-image-model";
-import {
+import type {
   ZhipuEmbeddingModelId,
   ZhipuEmbeddingSettings,
 } from "./zhipu-embedding-settings";
+import { ZhipuImageModel } from "./zhipu-image-model";
+import type { ZhipuImageModelId } from "./zhipu-image-options";
 import {
   ZhipuSpeechModel,
-  ZhipuSpeechModelId,
-  ZhipuSpeechSettings,
+  type ZhipuSpeechModelId,
+  type ZhipuSpeechSettings,
 } from "./zhipu-speech-model";
 import { webSearch } from "./zhipu-tools";
 

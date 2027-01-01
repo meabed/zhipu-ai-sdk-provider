@@ -1,8 +1,8 @@
-import { describe, it, expect } from "vitest";
-import { ImageModelV4CallOptions } from "@ai-sdk/provider";
-import { createZhipu } from "./zhipu-provider";
-import { zhipuImageOptions } from "./zhipu-options";
+import type { ImageModelV4CallOptions } from "@ai-sdk/provider";
+import { describe, expect, it } from "vitest";
 import { createTestServer } from "./test-server";
+import { zhipuImageOptions } from "./zhipu-options";
+import { createZhipu } from "./zhipu-provider";
 
 const TEST_API_KEY = "test-api-key";
 

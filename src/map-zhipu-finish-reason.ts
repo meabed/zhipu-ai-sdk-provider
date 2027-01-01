@@ -1,4 +1,4 @@
-import { LanguageModelV4FinishReason } from "@ai-sdk/provider";
+import type { LanguageModelV4FinishReason } from "@ai-sdk/provider";
 
 type UnifiedFinishReason =
   "stop" | "length" | "content-filter" | "tool-calls" | "error" | "other";

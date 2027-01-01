@@ -1,5 +1,5 @@
 import { createJsonErrorResponseHandler } from "@ai-sdk/provider-utils";
-import { z, ZodType } from "zod";
+import { type ZodType, z } from "zod";
 
 export const zhipuErrorDataSchema = z.object({
   error: z.object({

@@ -1,11 +1,11 @@
 import {
-  LanguageModelV4Prompt,
-  SharedV4FileDataData,
-  SharedV4FileDataUrl,
+  type LanguageModelV4Prompt,
+  type SharedV4FileDataData,
+  type SharedV4FileDataUrl,
   UnsupportedFunctionalityError,
 } from "@ai-sdk/provider";
 import { convertUint8ArrayToBase64 } from "@ai-sdk/provider-utils";
-import { ZhipuPrompt } from "./zhipu-chat-prompt";
+import type { ZhipuPrompt } from "./zhipu-chat-prompt";
 
 function toFileUrl(
   file: SharedV4FileDataData | SharedV4FileDataUrl,

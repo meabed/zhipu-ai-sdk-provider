@@ -1,9 +1,9 @@
-import { describe, it, expect } from "vitest";
-import { LanguageModelV4Prompt } from "@ai-sdk/provider";
+import type { LanguageModelV4Prompt } from "@ai-sdk/provider";
 import { convertReadableStreamToArray } from "@ai-sdk/provider-utils/test";
-import { createZhipu } from "./zhipu-provider";
-import { zhipuOptions } from "./zhipu-options";
+import { describe, expect, it } from "vitest";
 import { createTestServer } from "./test-server";
+import { zhipuOptions } from "./zhipu-options";
+import { createZhipu } from "./zhipu-provider";
 
 // Zhipu API request body structure (subset of fields used in tests)
 type ZhipuRequestBody = {

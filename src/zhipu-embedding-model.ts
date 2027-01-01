@@ -1,15 +1,15 @@
 import {
-  EmbeddingModelV4,
+  type EmbeddingModelV4,
   TooManyEmbeddingValuesForCallError,
 } from "@ai-sdk/provider";
 import {
   combineHeaders,
   createJsonResponseHandler,
-  FetchFunction,
+  type FetchFunction,
   postJsonToApi,
 } from "@ai-sdk/provider-utils";
 import { z } from "zod";
-import {
+import type {
   ZhipuEmbeddingModelId,
   ZhipuEmbeddingSettings,
 } from "./zhipu-embedding-settings";

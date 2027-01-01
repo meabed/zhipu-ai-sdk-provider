@@ -1,7 +1,7 @@
+import type { EmbeddingModelV4Embedding } from "@ai-sdk/provider";
 import { describe, expect, it } from "vitest";
-import { EmbeddingModelV4Embedding } from "@ai-sdk/provider";
-import { createZhipu } from "./zhipu-provider";
 import { createTestServer } from "./test-server";
+import { createZhipu } from "./zhipu-provider";
 
 const dummyEmbeddings = [
   [0.1, 0.2, 0.3, 0.4, 0.5],

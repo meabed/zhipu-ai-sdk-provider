@@ -1,17 +1,17 @@
-import { ImageModelV4, SharedV4Warning } from "@ai-sdk/provider";
+import type { ImageModelV4, SharedV4Warning } from "@ai-sdk/provider";
 import {
   combineHeaders,
   createJsonErrorResponseHandler,
   createJsonResponseHandler,
-  FetchFunction,
+  type FetchFunction,
   postJsonToApi,
 } from "@ai-sdk/provider-utils";
 import { z } from "zod";
 import { defaultZhipuErrorStructure } from "./zhipu-error";
 import {
-  ZhipuImageModelId,
-  ZhipuImageProviderOptions,
   sizeSchema,
+  type ZhipuImageModelId,
+  type ZhipuImageProviderOptions,
 } from "./zhipu-image-options";
 
 export type ZhipuImageModelConfig = {

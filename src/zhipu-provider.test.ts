@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+import type { ZhipuChatLanguageModel } from "./zhipu-chat-language-model";
 import { createZhipu } from "./zhipu-provider";
-import { ZhipuChatLanguageModel } from "./zhipu-chat-language-model";
 
 describe("createZhipu", () => {
   it("should create a provider with specificationVersion v3", () => {

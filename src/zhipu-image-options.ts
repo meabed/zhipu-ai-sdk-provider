@@ -22,7 +22,7 @@ const sizeSchema = z
       .refine((val) => val % 16 === 0, "Height must be divisible by 16"),
   })
   .refine(
-    ({ width, height }) => width * height <= Math.pow(2, 21),
+    ({ width, height }) => width * height <= 2 ** 21,
     "Total size (width × height) must be <= 2^21 pixels",
   );
 

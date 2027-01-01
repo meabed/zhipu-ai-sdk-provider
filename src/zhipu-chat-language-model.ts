@@ -36,6 +36,17 @@ type ZhipuChatConfig = {
   fetch?: FetchFunction;
 };
 
+// GLM-5.3 and later accept only these three levels.
+const SUPPORTED_EFFORT = {
+  none: "low",
+  minimal: "low",
+  low: "low",
+  medium: "high",
+  high: "high",
+  xhigh: "max",
+  max: "max",
+} as const;
+
 export class ZhipuChatLanguageModel implements LanguageModelV4 {
   readonly specificationVersion = "v4" as const;
   readonly supportedUrls: Record<string, RegExp[]> = {
@@ -215,13 +226,29 @@ export class ZhipuChatLanguageModel implements LanguageModelV4 {
       });
     }
 
-    // Zhipu turns thinking on or off; it has no effort levels.
-    const thinkingType =
-      reasoning == null || reasoning === "provider-default"
-        ? this.settings.thinking?.type
-        : reasoning === "none"
-          ? "disabled"
-          : "enabled";
+    // GLM-5.2 added effort levels; from GLM-5.3 on, thinking cannot be turned off.
+    const version = Number(/^glm-(\d+(\.\d+)?)/.exec(this.modelId)?.[1]);
+    const alwaysThinks = version >= 5.3;
+    let thinkingType = this.settings.thinking?.type;
+    let reasoningEffort: ZhipuProviderOptions["reasoning_effort"];
+
+    if (reasoning != null && reasoning !== "provider-default") {
+      thinkingType =
+        reasoning === "none" && !alwaysThinks ? "disabled" : "enabled";
+
+      if (alwaysThinks) {
+        reasoningEffort = SUPPORTED_EFFORT[reasoning];
+        if (reasoning === "none") {
+          warnings.push({
+            type: "unsupported",
+            feature: "reasoning",
+            details: `${this.modelId} always thinks; "none" uses the lowest effort`,
+          });
+        }
+      } else if (version >= 5.2 && reasoning !== "none") {
+        reasoningEffort = reasoning;
+      }
+    }
 
     const baseArgs = {
       // model id:
@@ -239,6 +266,7 @@ export class ZhipuChatLanguageModel implements LanguageModelV4 {
             clear_thinking: this.settings.thinking?.clearThinking,
           }
         : undefined,
+      reasoning_effort: reasoningEffort,
 
       // standardized settings:
       max_tokens: maxOutputTokens,

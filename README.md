@@ -200,7 +200,7 @@ const { text } = await generateText({
 });
 ```
 
-The AI SDK `reasoning` option works too: `"none"` turns thinking off, and every other level turns it on, because Zhipu has no effort levels. It wins over the model setting.
+The AI SDK `reasoning` option works too: `"none"` turns thinking off and every other level turns it on. GLM-5.2 and later also use the level as `reasoning_effort`. GLM-5.3 and later always think, so there `"none"` means the lowest effort. It wins over the model setting.
 
 You can also configure thinking at call time with `zhipuOptions`:
 

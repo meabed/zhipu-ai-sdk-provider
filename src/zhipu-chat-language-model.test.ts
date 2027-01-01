@@ -17,6 +17,7 @@ type ZhipuRequestBody = {
   stream?: boolean;
   response_format?: { type: string };
   thinking?: { type: string; clear_thinking?: boolean };
+  reasoning_effort?: string;
 };
 
 const TEST_PROMPT: LanguageModelV4Prompt = [
@@ -432,6 +433,29 @@ describe("doGenerate", () => {
     });
     expect(warnings).toHaveLength(count);
   });
+
+  it.each([
+    ["glm-5.4", "none", "enabled", "low", 1],
+    ["glm-5.3", "medium", "enabled", "high", 0],
+    ["glm-5.3-flash", "xhigh", "enabled", "max", 0],
+    ["glm-5.2", "none", "disabled", undefined, 0],
+    ["glm-5.2", "medium", "enabled", "medium", 0],
+    ["glm-5.1", "high", "enabled", undefined, 0],
+    ["glm-5", "high", "enabled", undefined, 0],
+  ] as const)(
+    "%s with reasoning %s",
+    async (id, reasoning, type, effort, warned) => {
+      prepareJsonResponse({ content: "" });
+      const { warnings } = await provider
+        .chat(id)
+        .doGenerate({ prompt: TEST_PROMPT, reasoning });
+      const body = server.calls[server.calls.length - 1]
+        .requestBodyJson as ZhipuRequestBody;
+      expect(body.thinking).toStrictEqual({ type });
+      expect(body.reasoning_effort).toBe(effort);
+      expect(warnings).toHaveLength(warned);
+    },
+  );
 
   it("should pass tools and toolChoice", async () => {
     prepareJsonResponse({ content: "" });

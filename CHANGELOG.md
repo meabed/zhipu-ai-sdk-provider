@@ -6,7 +6,7 @@
 - **AI SDK 7**: the provider implements the V4 interfaces. It needs `ai@^7` and Node.js 22 or later. Stay on `zhipu-ai-sdk-provider@0.3` for AI SDK 6.
 
 ### New Features
-- The AI SDK `reasoning` option turns thinking on or off for a call.
+- The AI SDK `reasoning` option turns thinking on or off for a call, and sets `reasoning_effort` on GLM-5.2 and later.
 - Inline text files are sent as text.
 - `zhipu.tools.webSearch()` is declared as a tool that the provider runs.
 

@@ -102,6 +102,8 @@ export class ZhipuChatLanguageModel implements LanguageModelV4 {
 
     if (
       !this.config.isMultiModel &&
+      // These read files although their ID has no "v".
+      !/^glm-5\.(4|3-flash)/.test(this.modelId) &&
       prompt.some(
         (msg) =>
           msg.role === "user" &&

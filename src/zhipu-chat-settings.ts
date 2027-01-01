@@ -1,6 +1,13 @@
 // https://docs.z.ai/api-reference/llm/chat-completion
 export type ZhipuChatModelId =
   // Flagship models
+  | "glm-5.4"
+  | "glm-5.3"
+  | "glm-5.3-flash"
+  | "glm-5.3-flashx"
+  | "glm-5.3-flashx-legal"
+  | "glm-5.2"
+  | "glm-5.1"
   | "glm-5v-turbo"
   | "glm-5-turbo"
   | "glm-5"
@@ -40,6 +47,7 @@ export type ZhipuChatModelId =
   | "glm-4.5v"
   // Specialized Vision Models
   | "glm-ocr"
+  | "autoglm-phone"
   | "autoglm-phone-multilingual"
   // Reasoning Models
   | "glm-z1-air"
@@ -173,6 +181,20 @@ export interface ZhipuProviderOptions {
      */
     clear_thinking?: boolean;
   };
+
+  /**
+   * How much the model reasons while thinking is on. GLM-5.2 and later only;
+   * GLM-5.3 and later accept only `low`, `high` and `max`.
+   * @default "max"
+   */
+  reasoning_effort?:
+    | "none"
+    | "minimal"
+    | "low"
+    | "medium"
+    | "high"
+    | "xhigh"
+    | "max";
 
   /**
    * Stop sequences. When the model generates one of these strings, it will stop.

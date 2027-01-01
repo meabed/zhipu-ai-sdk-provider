@@ -70,7 +70,15 @@ const zhipu = createZhipu({
 
 | Model | Description |
 | --- | --- |
-| `glm-5` | Latest flagship, designed for agent applications |
+| `glm-5.4` | Latest flagship, 1M context, reads images, video and files |
+| `glm-5.3` | 1M context, text only, always thinks |
+| `glm-5.3-flash` | Fast GLM-5.3 that reads images, video and files |
+| `glm-5.3-flashx` | Faster GLM-5.3-flash |
+| `glm-5.3-flashx-legal` | GLM-5.3-flashx for legal work |
+| `glm-5.2` | 1M context, text only |
+| `glm-5.1` | 200K context |
+| `glm-5-turbo` | Fast GLM-5 |
+| `glm-5` | Designed for agent applications |
 | `glm-4.7` | High-performance with deep thinking |
 | `glm-4.7-flash` | Fast variant of GLM-4.7 |
 | `glm-4.7-flashx` | Extended fast variant of GLM-4.7 |
@@ -94,6 +102,7 @@ const zhipu = createZhipu({
 
 | Model | Description |
 | --- | --- |
+| `glm-5v-turbo` | GLM-5 vision model |
 | `glm-4.6v` | GLM-4.6 vision model |
 | `glm-4.6v-flash` | Fast GLM-4.6 vision |
 | `glm-4.6v-flashx` | Extended fast GLM-4.6 vision |

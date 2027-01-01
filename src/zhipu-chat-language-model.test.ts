@@ -23,6 +23,11 @@ const TEST_PROMPT: LanguageModelV4Prompt = [
   { role: "user", content: [{ type: "text", text: "Hello" }] },
 ];
 
+const FILE_DATA = {
+  type: "url" as const,
+  url: new URL("https://example.com/a.png"),
+};
+
 const TEST_API_KEY = "test-api-key";
 const provider = createZhipu({
   apiKey: TEST_API_KEY,
@@ -403,6 +408,29 @@ describe("doGenerate", () => {
       .doGenerate({ prompt: TEST_PROMPT, reasoning: "high" });
     const body = calls[calls.length - 1].requestBodyJson as ZhipuRequestBody;
     expect(body.thinking).toStrictEqual({ type: "enabled" });
+  });
+
+  it.each([
+    ["glm-5.4", 0],
+    ["glm-5.3-flashx", 0],
+    ["glm-5.3", 1],
+  ])("warns about files only for text models: %s", async (id, count) => {
+    prepareJsonResponse({ content: "" });
+    const { warnings } = await provider.chat(id).doGenerate({
+      prompt: [
+        {
+          role: "user",
+          content: [
+            {
+              type: "file",
+              mediaType: "image/png",
+              data: FILE_DATA,
+            },
+          ],
+        },
+      ],
+    });
+    expect(warnings).toHaveLength(count);
   });
 
   it("should pass tools and toolChoice", async () => {

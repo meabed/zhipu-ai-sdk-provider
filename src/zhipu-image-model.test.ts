@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { ImageModelV3CallOptions } from "@ai-sdk/provider";
+import { ImageModelV4CallOptions } from "@ai-sdk/provider";
 import { createZhipu } from "./zhipu-provider";
 import { zhipuImageOptions } from "./zhipu-options";
 import { createTestServer } from "./test-server";
 
 const TEST_API_KEY = "test-api-key";
 
-const BASE_OPTIONS: ImageModelV3CallOptions = {
+const BASE_OPTIONS: ImageModelV4CallOptions = {
   prompt: "A beautiful sunset",
   n: 1,
   size: "1024x1024",
@@ -49,7 +49,7 @@ describe("ZhipuImageModel", () => {
   const model = provider.imageModel("cogview-4-250304");
 
   it("should have correct specificationVersion", () => {
-    expect(model.specificationVersion).toBe("v3");
+    expect(model.specificationVersion).toBe("v4");
   });
 
   it("should have correct modelId", () => {

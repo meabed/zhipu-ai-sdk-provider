@@ -14,7 +14,7 @@ function createMockConfig(overrides = {}) {
 describe("ZhipuSpeechModel", () => {
   it("has correct specificationVersion", () => {
     const model = new ZhipuSpeechModel("glm-tts", {}, createMockConfig());
-    expect(model.specificationVersion).toBe("v3");
+    expect(model.specificationVersion).toBe("v4");
   });
 
   it("has correct provider", () => {

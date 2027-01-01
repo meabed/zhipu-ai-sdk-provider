@@ -1,4 +1,4 @@
-import { SpeechModelV3, SharedV3Warning } from "@ai-sdk/provider";
+import { SpeechModelV4, SharedV4Warning } from "@ai-sdk/provider";
 import {
   FetchFunction,
   combineHeaders,
@@ -29,8 +29,8 @@ type ZhipuSpeechConfig = {
   fetch?: FetchFunction;
 };
 
-export class ZhipuSpeechModel implements SpeechModelV3 {
-  readonly specificationVersion = "v3" as const;
+export class ZhipuSpeechModel implements SpeechModelV4 {
+  readonly specificationVersion = "v4" as const;
   readonly provider: string;
   readonly modelId: ZhipuSpeechModelId;
 
@@ -49,9 +49,9 @@ export class ZhipuSpeechModel implements SpeechModelV3 {
   }
 
   async doGenerate(
-    options: Parameters<SpeechModelV3["doGenerate"]>[0],
-  ): Promise<Awaited<ReturnType<SpeechModelV3["doGenerate"]>>> {
-    const warnings: SharedV3Warning[] = [];
+    options: Parameters<SpeechModelV4["doGenerate"]>[0],
+  ): Promise<Awaited<ReturnType<SpeechModelV4["doGenerate"]>>> {
+    const warnings: SharedV4Warning[] = [];
 
     if (options.language != null) {
       warnings.push({

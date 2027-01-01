@@ -1,5 +1,15 @@
 # zhipu-ai-sdk-provider
 
+## 0.5.0
+
+### Breaking Changes
+- **AI SDK 7**: the provider implements the V4 interfaces. It needs `ai@^7` and Node.js 22 or later. Stay on `zhipu-ai-sdk-provider@0.3` for AI SDK 6.
+
+### New Features
+- The AI SDK `reasoning` option turns thinking on or off for a call.
+- Inline text files are sent as text.
+- `zhipu.tools.webSearch()` is declared as a tool that the provider runs.
+
 ## 0.3.10
 
 - Added model IDs: `glm-5v-turbo`, `glm-5-turbo`, `glm-4-flashx-250414`, `glm-ocr`, `autoglm-phone-multilingual`, `glm-z1-flashx`, `glm-image`, `glm-4-voice` and `glm-realtime`.

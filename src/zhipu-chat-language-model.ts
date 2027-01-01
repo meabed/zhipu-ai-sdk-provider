@@ -1,10 +1,10 @@
 import {
   InvalidResponseDataError,
-  LanguageModelV3,
-  LanguageModelV3Content,
-  LanguageModelV3FinishReason,
-  LanguageModelV3StreamPart,
-  SharedV3Warning,
+  LanguageModelV4,
+  LanguageModelV4Content,
+  LanguageModelV4FinishReason,
+  LanguageModelV4StreamPart,
+  SharedV4Warning,
 } from "@ai-sdk/provider";
 import {
   isParsableJson,
@@ -36,8 +36,8 @@ type ZhipuChatConfig = {
   fetch?: FetchFunction;
 };
 
-export class ZhipuChatLanguageModel implements LanguageModelV3 {
-  readonly specificationVersion = "v3" as const;
+export class ZhipuChatLanguageModel implements LanguageModelV4 {
+  readonly specificationVersion = "v4" as const;
   readonly supportedUrls: Record<string, RegExp[]> = {
     "image/*": [/^data:image\/[a-zA-Z]+;base64,/, /^https?:\/\/.+$/i],
     "application/pdf": [/^https?:\/\/.+$/i, /^data:application\/pdf;base64,/],
@@ -94,10 +94,11 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
     seed,
     tools,
     toolChoice,
-  }: Parameters<LanguageModelV3["doGenerate"]>[0]) {
+    reasoning,
+  }: Parameters<LanguageModelV4["doGenerate"]>[0]) {
     // const type = mode.type;
 
-    const warnings: SharedV3Warning[] = [];
+    const warnings: SharedV4Warning[] = [];
 
     if (
       !this.config.isMultiModel &&
@@ -212,6 +213,14 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
       });
     }
 
+    // Zhipu turns thinking on or off; it has no effort levels.
+    const thinkingType =
+      reasoning == null || reasoning === "provider-default"
+        ? this.settings.thinking?.type
+        : reasoning === "none"
+          ? "disabled"
+          : "enabled";
+
     const baseArgs = {
       // model id:
       model: this.modelId,
@@ -222,10 +231,10 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
       request_id: this.settings.requestId,
 
       // thinking mode for GLM-4.5+ models:
-      thinking: this.settings.thinking
+      thinking: thinkingType
         ? {
-            type: this.settings.thinking.type,
-            clear_thinking: this.settings.thinking.clearThinking,
+            type: thinkingType,
+            clear_thinking: this.settings.thinking?.clearThinking,
           }
         : undefined,
 
@@ -257,8 +266,8 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
   }
 
   async doGenerate(
-    options: Parameters<LanguageModelV3["doGenerate"]>[0],
-  ): Promise<Awaited<ReturnType<LanguageModelV3["doGenerate"]>>> {
+    options: Parameters<LanguageModelV4["doGenerate"]>[0],
+  ): Promise<Awaited<ReturnType<LanguageModelV4["doGenerate"]>>> {
     const { args, warnings } = this.getArgs(options);
 
     const zhipuOptions = (options.providerOptions ??
@@ -289,7 +298,7 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
     const responseData = response as z.infer<typeof zhipuChatResponseSchema>;
     const choice = responseData.choices[0];
     const message = choice.message;
-    const content: LanguageModelV3Content[] = [];
+    const content: LanguageModelV4Content[] = [];
 
     // Extract reasoning content (from dedicated field)
     if (message.reasoning_content) {
@@ -346,8 +355,8 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
   }
 
   async doStream(
-    options: Parameters<LanguageModelV3["doStream"]>[0],
-  ): Promise<Awaited<ReturnType<LanguageModelV3["doStream"]>>> {
+    options: Parameters<LanguageModelV4["doStream"]>[0],
+  ): Promise<Awaited<ReturnType<LanguageModelV4["doStream"]>>> {
     const { args, warnings } = this.getArgs(options);
 
     const zhipuOptions = (options.providerOptions ??
@@ -376,7 +385,7 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
       hasFinished: boolean;
     }> = [];
 
-    let finishReason: LanguageModelV3FinishReason = {
+    let finishReason: LanguageModelV4FinishReason = {
       unified: "other",
       raw: undefined,
     };
@@ -391,7 +400,7 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
       stream: response.pipeThrough(
         new TransformStream<
           ParseResult<z.infer<typeof zhipuChatChunkSchema>>,
-          LanguageModelV3StreamPart
+          LanguageModelV4StreamPart
         >({
           transform(chunk, controller) {
             // Emit raw chunk if requested (before anything else)
@@ -628,8 +637,8 @@ export class ZhipuChatLanguageModel implements LanguageModelV3 {
 }
 
 import type {
-  LanguageModelV3FunctionTool,
-  LanguageModelV3ProviderTool,
+  LanguageModelV4FunctionTool,
+  LanguageModelV4ProviderTool,
 } from "@ai-sdk/provider";
 
 /**
@@ -637,8 +646,8 @@ import type {
  * Returns undefined when empty (Zhipu API doesn't accept empty arrays).
  */
 function buildToolsArray(
-  functionTools: LanguageModelV3FunctionTool[],
-  providerTools: LanguageModelV3ProviderTool[],
+  functionTools: LanguageModelV4FunctionTool[],
+  providerTools: LanguageModelV4ProviderTool[],
 ): unknown[] | undefined {
   const zhipuTools: unknown[] = [];
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { LanguageModelV3Prompt } from "@ai-sdk/provider";
+import { LanguageModelV4Prompt } from "@ai-sdk/provider";
 import { convertReadableStreamToArray } from "@ai-sdk/provider-utils/test";
 import { createZhipu } from "./zhipu-provider";
 import { zhipuOptions } from "./zhipu-options";
@@ -16,9 +16,10 @@ type ZhipuRequestBody = {
   tool_choice?: string;
   stream?: boolean;
   response_format?: { type: string };
+  thinking?: { type: string; clear_thinking?: boolean };
 };
 
-const TEST_PROMPT: LanguageModelV3Prompt = [
+const TEST_PROMPT: LanguageModelV4Prompt = [
   { role: "user", content: [{ type: "text", text: "Hello" }] },
 ];
 
@@ -374,6 +375,34 @@ describe("doGenerate", () => {
     expect(body.temperature).toBe(0.8);
     // tool_choice should not be sent when no tools are provided
     expect(body.tool_choice).toBeUndefined();
+  });
+
+  it("maps the reasoning option to thinking, over the model setting", async () => {
+    prepareJsonResponse({ content: "" });
+    const calls = server.calls;
+    const model = provider.chat("glm-4.7", {
+      thinking: { type: "enabled", clearThinking: false },
+    });
+    const thinkingFor = async (reasoning?: "provider-default" | "none") => {
+      await model.doGenerate({ prompt: TEST_PROMPT, reasoning });
+      const body = calls[calls.length - 1].requestBodyJson as ZhipuRequestBody;
+      return body.thinking;
+    };
+
+    expect(await thinkingFor("none")).toStrictEqual({
+      type: "disabled",
+      clear_thinking: false,
+    });
+    expect(await thinkingFor("provider-default")).toStrictEqual({
+      type: "enabled",
+      clear_thinking: false,
+    });
+
+    await provider
+      .chat("glm-4.7")
+      .doGenerate({ prompt: TEST_PROMPT, reasoning: "high" });
+    const body = calls[calls.length - 1].requestBodyJson as ZhipuRequestBody;
+    expect(body.thinking).toStrictEqual({ type: "enabled" });
   });
 
   it("should pass tools and toolChoice", async () => {

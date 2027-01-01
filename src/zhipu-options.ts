@@ -1,4 +1,4 @@
-import type { SharedV3ProviderOptions } from "@ai-sdk/provider";
+import type { SharedV4ProviderOptions } from "@ai-sdk/provider";
 import type { ZhipuProviderOptions } from "./zhipu-chat-settings";
 import type { ZhipuImageProviderOptions } from "./zhipu-image-options";
 
@@ -22,8 +22,8 @@ import type { ZhipuImageProviderOptions } from "./zhipu-image-options";
  */
 export function zhipuOptions(
   options: ZhipuProviderOptions,
-): SharedV3ProviderOptions {
-  return options as unknown as SharedV3ProviderOptions;
+): SharedV4ProviderOptions {
+  return options as unknown as SharedV4ProviderOptions;
 }
 
 /**
@@ -42,6 +42,6 @@ export function zhipuOptions(
  */
 export function zhipuImageOptions(
   options: ZhipuImageProviderOptions,
-): SharedV3ProviderOptions {
-  return options as unknown as SharedV3ProviderOptions;
+): SharedV4ProviderOptions {
+  return options as unknown as SharedV4ProviderOptions;
 }

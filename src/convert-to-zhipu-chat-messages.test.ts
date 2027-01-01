@@ -47,7 +47,7 @@ describe("user messages", () => {
           { type: "text", text: "Hello" },
           {
             type: "file",
-            data: new Uint8Array([0, 1, 2, 3]),
+            data: { type: "data", data: new Uint8Array([0, 1, 2, 3]) },
             mediaType: "image/png",
           },
         ],
@@ -65,7 +65,10 @@ describe("user messages", () => {
           { type: "text", text: "Describe this" },
           {
             type: "file",
-            data: new URL("https://example.com/image.png"),
+            data: {
+              type: "url",
+              url: new URL("https://example.com/image.png"),
+            },
             mediaType: "image/png",
           },
         ],
@@ -86,6 +89,42 @@ describe("user messages", () => {
     ]);
   });
 
+  it("sends an inline text file as text", () => {
+    expect(
+      convertToZhipuChatMessages([
+        {
+          role: "user",
+          content: [
+            {
+              type: "file",
+              data: { type: "text", text: "notes" },
+              mediaType: "text/plain",
+            },
+          ],
+        },
+      ]),
+    ).toStrictEqual([
+      { role: "user", content: [{ type: "text", text: "notes" }] },
+    ]);
+  });
+
+  it("rejects a file that is only a provider reference", () => {
+    expect(() =>
+      convertToZhipuChatMessages([
+        {
+          role: "user",
+          content: [
+            {
+              type: "file",
+              data: { type: "reference", reference: { zhipu: "file-1" } },
+              mediaType: "image/png",
+            },
+          ],
+        },
+      ]),
+    ).toThrow("provider references");
+  });
+
   it("should convert image string data parts", () => {
     const result = convertToZhipuChatMessages([
       {
@@ -93,7 +132,7 @@ describe("user messages", () => {
         content: [
           {
             type: "file",
-            data: "base64-encoded-data",
+            data: { type: "data", data: "base64-encoded-data" },
             mediaType: "image/jpeg",
           },
         ],
@@ -121,7 +160,10 @@ describe("user messages", () => {
           { type: "text", text: "Describe this video" },
           {
             type: "file",
-            data: new URL("https://example.com/video.mp4"),
+            data: {
+              type: "url",
+              url: new URL("https://example.com/video.mp4"),
+            },
             mediaType: "video/mp4",
           },
         ],
@@ -150,7 +192,7 @@ describe("user messages", () => {
           { type: "text", text: "Summarize this document" },
           {
             type: "file",
-            data: new URL("https://example.com/doc.pdf"),
+            data: { type: "url", url: new URL("https://example.com/doc.pdf") },
             mediaType: "application/pdf",
           },
         ],
@@ -178,7 +220,10 @@ describe("user messages", () => {
         content: [
           {
             type: "file",
-            data: new URL("https://example.com/audio.mp3"),
+            data: {
+              type: "url",
+              url: new URL("https://example.com/audio.mp3"),
+            },
             mediaType: "audio/mp3",
           },
         ],

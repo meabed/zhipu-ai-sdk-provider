@@ -1,9 +1,9 @@
 import {
-  EmbeddingModelV3,
-  ImageModelV3,
-  LanguageModelV3,
-  ProviderV3,
-  SpeechModelV3,
+  EmbeddingModelV4,
+  ImageModelV4,
+  LanguageModelV4,
+  ProviderV4,
+  SpeechModelV4,
 } from "@ai-sdk/provider";
 import {
   FetchFunction,
@@ -26,8 +26,8 @@ import {
 } from "./zhipu-speech-model";
 import { webSearch } from "./zhipu-tools";
 
-export interface ZhipuProvider extends ProviderV3 {
-  (modelId: ZhipuChatModelId, settings?: ZhipuChatSettings): LanguageModelV3;
+export interface ZhipuProvider extends ProviderV4 {
+  (modelId: ZhipuChatModelId, settings?: ZhipuChatSettings): LanguageModelV4;
 
   /**
 Creates a model for text generation.
@@ -35,7 +35,7 @@ Creates a model for text generation.
   languageModel(
     modelId: ZhipuChatModelId,
     settings?: ZhipuChatSettings,
-  ): LanguageModelV3;
+  ): LanguageModelV4;
 
   /**
 Creates a model for text generation.
@@ -43,7 +43,7 @@ Creates a model for text generation.
   chat(
     modelId: ZhipuChatModelId,
     settings?: ZhipuChatSettings,
-  ): LanguageModelV3;
+  ): LanguageModelV4;
 
   /**
 Creates a model for text embedding.
@@ -51,7 +51,7 @@ Creates a model for text embedding.
   embeddingModel: (
     modelId: ZhipuEmbeddingModelId,
     settings?: ZhipuEmbeddingSettings,
-  ) => EmbeddingModelV3;
+  ) => EmbeddingModelV4;
 
   /**
 Creates a model for text embedding.
@@ -60,18 +60,18 @@ Creates a model for text embedding.
   textEmbeddingModel?: (
     modelId: ZhipuEmbeddingModelId,
     settings?: ZhipuEmbeddingSettings,
-  ) => EmbeddingModelV3;
+  ) => EmbeddingModelV4;
 
   /**
 Creates a model for image generation.
 */
-  imageModel(modelId: ZhipuImageModelId): ImageModelV3;
+  imageModel(modelId: ZhipuImageModelId): ImageModelV4;
 
   /**
 Creates a model for image generation.
 @deprecated Use `imageModel` instead.
 */
-  image(modelId: ZhipuImageModelId): ImageModelV3;
+  image(modelId: ZhipuImageModelId): ImageModelV4;
 
   /**
 Creates a model for text-to-speech.
@@ -79,7 +79,7 @@ Creates a model for text-to-speech.
   speechModel(
     modelId: ZhipuSpeechModelId,
     settings?: ZhipuSpeechSettings,
-  ): SpeechModelV3;
+  ): SpeechModelV4;
 
   /**
 Provider-defined tools for Zhipu AI capabilities.
@@ -194,7 +194,7 @@ export function createZhipu(
     return createChatModel(modelId, settings);
   };
 
-  provider.specificationVersion = "v3" as const;
+  provider.specificationVersion = "v4" as const;
   provider.languageModel = createChatModel;
   provider.chat = createChatModel;
 

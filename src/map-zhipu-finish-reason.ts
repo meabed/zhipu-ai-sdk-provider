@@ -1,4 +1,4 @@
-import { LanguageModelV3FinishReason } from "@ai-sdk/provider";
+import { LanguageModelV4FinishReason } from "@ai-sdk/provider";
 
 type UnifiedFinishReason =
   "stop" | "length" | "content-filter" | "tool-calls" | "error" | "other";
@@ -24,7 +24,7 @@ function mapToUnified(
 
 export function mapZhipuFinishReason(
   finishReason: string | null | undefined,
-): LanguageModelV3FinishReason {
+): LanguageModelV4FinishReason {
   return {
     unified: mapToUnified(finishReason),
     raw: finishReason ?? undefined,

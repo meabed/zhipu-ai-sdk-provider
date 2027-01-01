@@ -1,9 +1,26 @@
-import { LanguageModelV3Prompt } from "@ai-sdk/provider";
+import {
+  LanguageModelV4Prompt,
+  SharedV4FileDataData,
+  SharedV4FileDataUrl,
+  UnsupportedFunctionalityError,
+} from "@ai-sdk/provider";
 import { convertUint8ArrayToBase64 } from "@ai-sdk/provider-utils";
 import { ZhipuPrompt } from "./zhipu-chat-prompt";
 
+function toFileUrl(
+  file: SharedV4FileDataData | SharedV4FileDataUrl,
+  mediaType: string,
+): string {
+  if (file.type === "url") {
+    return file.originalUrl ?? file.url.toString();
+  }
+  return typeof file.data === "string"
+    ? file.data
+    : `data:${mediaType};base64,${convertUint8ArrayToBase64(file.data)}`;
+}
+
 export function convertToZhipuChatMessages(
-  prompt: LanguageModelV3Prompt,
+  prompt: LanguageModelV4Prompt,
 ): ZhipuPrompt {
   const messages: ZhipuPrompt = [];
 
@@ -49,35 +66,19 @@ export function convertToZhipuChatMessages(
                 return { type: "text", text: part.text };
               }
               case "file": {
-                if (part.mediaType.startsWith("image/")) {
-                  return {
-                    type: "image_url",
-                    image_url: {
-                      url:
-                        part.data instanceof URL
-                          ? part.data.toString()
-                          : typeof part.data === "string"
-                            ? part.data
-                            : `data:${
-                                part.mediaType ?? "image/jpeg"
-                              };base64,${convertUint8ArrayToBase64(part.data)}`,
-                    },
-                  };
+                if (part.data.type === "text") {
+                  return { type: "text", text: part.data.text };
                 }
-
+                if (part.data.type === "reference") {
+                  throw new UnsupportedFunctionalityError({
+                    functionality: "file parts with provider references",
+                  });
+                }
+                const url = toFileUrl(part.data, part.mediaType);
                 // All non-image files (PDFs, videos, documents, etc.) → file_url
-                const fileUrl =
-                  part.data instanceof URL
-                    ? part.data.toString()
-                    : typeof part.data === "string"
-                      ? part.data
-                      : `data:${part.mediaType};base64,${convertUint8ArrayToBase64(part.data)}`;
-                return {
-                  type: "file_url",
-                  file_url: {
-                    url: fileUrl,
-                  },
-                };
+                return part.mediaType.startsWith("image/")
+                  ? { type: "image_url", image_url: { url } }
+                  : { type: "file_url", file_url: { url } };
               }
             }
           }),
@@ -99,7 +100,8 @@ export function convertToZhipuChatMessages(
               textParts.push(part.text);
               break;
             }
-            case "reasoning": {
+            case "reasoning":
+            case "reasoning-file": {
               break; // ignored
             }
             case "tool-call": {

@@ -13,6 +13,8 @@ npm install zhipu-ai-sdk-provider ai
 
 ## Configuration
 
+Requires AI SDK 7 and Node.js 22 or later. For AI SDK 6, install `zhipu-ai-sdk-provider@0.3`.
+
 Set your API key from [bigmodel.cn](https://bigmodel.cn/):
 
 ```bash
@@ -188,6 +190,8 @@ const { text } = await generateText({
   prompt: "What is 2 + 2?",
 });
 ```
+
+The AI SDK `reasoning` option works too: `"none"` turns thinking off, and every other level turns it on, because Zhipu has no effort levels. It wins over the model setting.
 
 You can also configure thinking at call time with `zhipuOptions`:
 

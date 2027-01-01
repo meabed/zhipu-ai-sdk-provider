@@ -5,14 +5,14 @@ import { ZhipuChatLanguageModel } from "./zhipu-chat-language-model";
 describe("createZhipu", () => {
   it("should create a provider with specificationVersion v3", () => {
     const provider = createZhipu({ apiKey: "test-key" });
-    expect(provider.specificationVersion).toBe("v3");
+    expect(provider.specificationVersion).toBe("v4");
   });
 
   it("should create language models via provider function call", () => {
     const provider = createZhipu({ apiKey: "test-key" });
     const model = provider("glm-4-flash");
     expect(model.modelId).toBe("glm-4-flash");
-    expect(model.specificationVersion).toBe("v3");
+    expect(model.specificationVersion).toBe("v4");
   });
 
   it("should create language models via languageModel()", () => {
@@ -31,7 +31,7 @@ describe("createZhipu", () => {
     const provider = createZhipu({ apiKey: "test-key" });
     const model = provider.embeddingModel("embedding-3");
     expect(model.modelId).toBe("embedding-3");
-    expect(model.specificationVersion).toBe("v3");
+    expect(model.specificationVersion).toBe("v4");
   });
 
   it("should create embedding models via textEmbeddingModel() (deprecated)", () => {
@@ -44,7 +44,7 @@ describe("createZhipu", () => {
     const provider = createZhipu({ apiKey: "test-key" });
     const model = provider.imageModel("cogview-4");
     expect(model.modelId).toBe("cogview-4");
-    expect(model.specificationVersion).toBe("v3");
+    expect(model.specificationVersion).toBe("v4");
   });
 
   it("should create image models via image()", () => {
@@ -131,7 +131,7 @@ describe("createZhipu", () => {
     const model = provider.speechModel("glm-tts");
     expect(model.modelId).toBe("glm-tts");
     expect(model.provider).toBe("zhipu.speech");
-    expect(model.specificationVersion).toBe("v3");
+    expect(model.specificationVersion).toBe("v4");
   });
 
   it("should expose tools.webSearch", () => {

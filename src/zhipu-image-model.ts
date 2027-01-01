@@ -1,4 +1,4 @@
-import { ImageModelV3, SharedV3Warning } from "@ai-sdk/provider";
+import { ImageModelV4, SharedV4Warning } from "@ai-sdk/provider";
 import {
   combineHeaders,
   createJsonErrorResponseHandler,
@@ -24,8 +24,8 @@ export type ZhipuImageModelConfig = {
   };
 };
 
-export class ZhipuImageModel implements ImageModelV3 {
-  readonly specificationVersion = "v3";
+export class ZhipuImageModel implements ImageModelV4 {
+  readonly specificationVersion = "v4";
   readonly maxImagesPerCall = 10;
 
   get provider(): string {
@@ -46,10 +46,10 @@ export class ZhipuImageModel implements ImageModelV3 {
     providerOptions,
     headers,
     abortSignal,
-  }: Parameters<ImageModelV3["doGenerate"]>[0]): Promise<
-    Awaited<ReturnType<ImageModelV3["doGenerate"]>>
+  }: Parameters<ImageModelV4["doGenerate"]>[0]): Promise<
+    Awaited<ReturnType<ImageModelV4["doGenerate"]>>
   > {
-    const warnings: Array<SharedV3Warning> = [];
+    const warnings: Array<SharedV4Warning> = [];
 
     // Read providerOptions directly — no nesting required
     const zhipuProviderOptions = (providerOptions ??
